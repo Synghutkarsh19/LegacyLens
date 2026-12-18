@@ -1,0 +1,14 @@
+2026-12-18 14:40:01,100 INFO  [main] com.bank.payments.Boot - Settlement service started on 127.0.0.1
+2026-12-18 14:40:05,212 INFO  [http-nio-8080-exec-1] com.bank.payments.Health - Healthcheck OK
+2026-12-18 14:40:10,330 INFO  [http-nio-8080-exec-2] com.bank.payments.Batch - Processing batch for ops_lead@bankcorp.com from 10.22.14.9
+2026-12-18 14:40:11,404 ERROR [http-nio-8080-exec-3] com.bank.payments.controller.SettlementController - Settlement failed for account_number=ACC44556677
+java.lang.ArithmeticException: Non-terminating decimal expansion; no exact representable decimal result.
+	at java.base/java.math.BigDecimal.divide(BigDecimal.java:1780)
+	at com.bank.payments.service.FeeCalculator.splitProcessingFee(FeeCalculator.java:21)
+	at com.bank.payments.controller.SettlementController.submitWire(SettlementController.java:29)
+2026-12-18 14:40:15,001 INFO  [http-nio-8080-exec-4] com.bank.payments.Health - Healthcheck OK
+2026-12-18 14:40:18,912 ERROR [http-nio-8080-exec-7] com.bank.payments.controller.SettlementController - Settlement failed for account_number=ACC44556677
+java.lang.ArithmeticException: Non-terminating decimal expansion; no exact representable decimal result.
+	at java.base/java.math.BigDecimal.divide(BigDecimal.java:1780)
+	at com.bank.payments.service.FeeCalculator.splitProcessingFee(FeeCalculator.java:21)
+	at com.bank.payments.controller.SettlementController.submitWire(SettlementController.java:29)

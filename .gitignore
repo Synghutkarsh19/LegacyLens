@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Per-app isolated vaults (sensitive client code, logs & bug memory)
+vaults/*
+!vaults/.gitkeep
+
+# OS
+.DS_Store

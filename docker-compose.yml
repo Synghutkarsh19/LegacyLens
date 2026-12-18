@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - LEGACYLENS_VAULTS_DIR=/app/vaults
+      - LEGACYLENS_REDACTION_ENABLED=${LEGACYLENS_REDACTION_ENABLED:-true}
+      - LEGACYLENS_STRICT_LOCAL_ONLY=${LEGACYLENS_STRICT_LOCAL_ONLY:-true}
+      - LEGACYLENS_AUTH_ENABLED=${LEGACYLENS_AUTH_ENABLED:-false}
+      - LEGACYLENS_AUTH_SECRET=${LEGACYLENS_AUTH_SECRET:-}
+      - LEGACYLENS_LLM_PROVIDER=${LEGACYLENS_LLM_PROVIDER:-ollama}
+      - LEGACYLENS_LLM_MODEL=${LEGACYLENS_LLM_MODEL:-qwen2.5-coder:7b}
+      - LEGACYLENS_OLLAMA_BASE_URL=${LEGACYLENS_OLLAMA_BASE_URL:-http://ollama:11434}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./vaults:/app/vaults
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        BACKEND_INTERNAL_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_INTERNAL_URL=http://backend:8000
+    depends_on:
+      - backend
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
